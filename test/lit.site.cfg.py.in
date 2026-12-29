@@ -1,0 +1,7 @@
+@LIT_SITE_CFG_IN_HEADER@
+
+config.closure_obj_root = path("@MLIR_CLOSURE_BINARY_DIR@")
+config.filecheck_path = path("@MLIR_CLOSURE_FILECHECK@")
+config.python_executable = "@Python3_EXECUTABLE@"
+
+lit_config.load_config(config, "@CMAKE_CURRENT_SOURCE_DIR@/lit.cfg.py")

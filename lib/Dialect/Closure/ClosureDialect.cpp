@@ -8,8 +8,6 @@
 
 using namespace closure;
 
-void ClosureDialect::initialize() {
-  // No operations, attributes, or types are registered yet.
-}
+void ClosureDialect::initialize() {}
 
 #include "Closure/ClosureOpsDialect.cpp.inc"

@@ -17,6 +17,7 @@ def Closure_Dialect : Dialect {
     It is intended to have a closure conversion pass.
   }];
   let cppNamespace = "::closure";
+  let hasTypes = 1;
 }
 
 #endif // CLOSURE_CLOSURE_DIALECT_TD

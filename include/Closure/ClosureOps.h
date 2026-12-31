@@ -8,6 +8,7 @@
 #define CLOSURE_CLOSURE_OPS_H
 
 #include "Closure/ClosureDialect.h"
+#include "Closure/ClosureTypes.h"
 #include "mlir/IR/BuiltinTypes.h"
 #include "mlir/IR/OpDefinition.h"
 #include "mlir/Interfaces/SideEffectInterfaces.h"

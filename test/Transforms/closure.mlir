@@ -2,8 +2,8 @@
 
 // CHECK: module @closure_test {
 // CHECK-NEXT:   func.func @use_adder(%arg0: !closure.closure<(i32) -> i32>, %arg1: i32) -> i32 {
-// CHECK-NEXT:     %c42_i32 = arith.constant 42 : i32
-// CHECK-NEXT:     return %c42_i32 : i32
+// CHECK-NEXT:     %0 = closure.call %arg0(%arg1) : !closure.closure<(i32) -> i32>
+// CHECK-NEXT:     return %0 : i32
 // CHECK-NEXT:   }
 // CHECK-NEXT: }
 module @closure_test {
@@ -18,8 +18,7 @@ module @closure_test {
   // }
 
   func.func @use_adder(%c: !closure.closure<(i32) -> i32>, %v: i32) -> i32 {
-    // %res = closure.call %c(%v) : !closure.closure<(i32) -> i32>
-    %res = arith.constant 42 : i32
+    %res = closure.call %c(%v) : !closure.closure<(i32) -> i32>
     return %res : i32
   }
 }

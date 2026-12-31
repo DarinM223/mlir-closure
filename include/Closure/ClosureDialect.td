@@ -18,6 +18,7 @@ def Closure_Dialect : Dialect {
   }];
   let cppNamespace = "::closure";
   let hasTypes = 1;
+  let useDefaultOperationRegistration = 1;
 }
 
 #endif // CLOSURE_CLOSURE_DIALECT_TD

@@ -15,7 +15,17 @@ include "mlir/Interfaces/SideEffectInterfaces.td"
 class Closure_Op<string mnemonic, list<Trait> traits = []>
     : Op<Closure_Dialect, mnemonic, traits>;
 
-// Operations will be added here.
+def MakeOp : Closure_Op<"make"> {
+    let regions = (region MinSizedRegion<1>:$body);
+    let results = (outs AnyType:$result);
+    let assemblyFormat = "$body attr-dict `:` qualified(type($result))";
+}
+
+def ReturnOp : Closure_Op<"return", [Terminator]> {
+    let arguments = (ins AnyType:$arg);
+    let assemblyFormat = "$arg attr-dict `:` type($arg)";
+}
+
 def CallOp : Closure_Op<"call", [
   TypesMatchWith<
     "callee input types match argument types",

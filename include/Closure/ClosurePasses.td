@@ -9,11 +9,11 @@
 
 include "mlir/Pass/PassBase.td"
 
-def ClosureNoOpPass : Pass<"closure-noop", "::mlir::ModuleOp"> {
-  let summary = "Placeholder no-op pass for the closure dialect";
+def ClosureConvertPass : Pass<"closure-convert", "::mlir::ModuleOp"> {
+  let summary = "Converts closure.make, closure.return, and closure.call";
   let description = [{
-    A placeholder pass that leaves the module unchanged. It exists to exercise
-    the pass registration and TableGen plumbing.
+    A pass that converts closure.make, closure.return, and closure.call
+    to pass in the environment of free variables as an opaque pointer.
   }];
   let cppNamespace = "::closure";
 }

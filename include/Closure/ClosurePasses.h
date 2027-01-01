@@ -9,7 +9,7 @@
 
 #include "mlir/Pass/Pass.h"
 
-#define GEN_PASS_DECL_CLOSURENOOPPASS
+#define GEN_PASS_DECL_CLOSURECONVERTPASS
 #include "Closure/ClosurePasses.h.inc"
 
 #define GEN_PASS_REGISTRATION
